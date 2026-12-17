@@ -78,6 +78,40 @@ button,select{background:var(--pn);border-color:#8b5cf6;box-shadow:0 3px 0 #8b5c
 #wrap.won #ban{animation:none;opacity:1;top:50%;font-size:24px}#wrap.won #board{filter:saturate(.4) brightness(.7)}
 @media(prefers-reduced-motion:reduce){body::before,h1,.card,.s.sel .p,.s.tg::after{animation:none}}
 .pt{position:absolute;left:0;top:0;margin:-16px;font-size:28px;pointer-events:none;z-index:8}#wrap{overflow:clip;overflow-clip-margin:24px}#net{overflow-wrap:anywhere;user-select:all}input{font:inherit;width:110px;border-radius:10px;border:1px solid #8b5cf6;padding:6px}
+/* Свет и частицы рисуются поверх доски, не перехватывая нажатия. */
+#effects{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+#wrap{isolation:isolate} #ban{z-index:12} .played{z-index:11}
+@media(prefers-reduced-motion:reduce){#effects{display:none}}
+/* Арена и мгновенная оценка */
+main{max-width:1150px;gap:20px;padding:20px} .left{max-width:650px}.right{text-align:left;max-width:400px;padding:20px;background:linear-gradient(150deg,var(--pn),transparent),var(--card);backdrop-filter:blur(14px)}
+h1{letter-spacing:.04em;text-shadow:0 5px 30px #b16cff45} h2{letter-spacing:.04em} #board{border-width:10px;box-shadow:0 24px 55px #130a3088,0 0 0 1px #fff8,0 0 60px #a167ff55}
+.s{transition:filter .18s}.p{transition:filter .2s; text-shadow:0 2px 2px #0004}.s:hover .p{filter:brightness(1.15) drop-shadow(0 0 8px #fff9)}
+.card{overflow:hidden;transition:transform .2s,box-shadow .2s,filter .2s}.card:hover:enabled{box-shadow:0 12px 24px #0008,0 0 20px hsl(var(--h) 90% 65%)}
+#assessment{min-height:100px;margin:14px 0;padding:14px;border:1px solid color-mix(in srgb,var(--grade,#9f8ad4) 65%,transparent);border-radius:15px;background:linear-gradient(120deg,color-mix(in srgb,var(--grade,#9f8ad4) 18%,transparent),transparent);box-shadow:inset 0 1px #fff3;display:flex;gap:12px;align-items:center}
+.grade-icon,.grade-marker{display:grid;place-items:center;flex:none;border-radius:50%;background:var(--grade);color:#fff;font-weight:900;box-shadow:0 3px 12px #0005,0 0 16px color-mix(in srgb,var(--grade) 50%,transparent);text-shadow:0 1px 2px #0006}
+.grade-icon{width:46px;height:46px;font-size:21px}.grade-marker{position:absolute;z-index:6;right:0;top:0;width:30%;height:30%;font:900 clamp(9px,2.4cqw,16px) Rubik,sans-serif;pointer-events:none;border:2px solid #fff}
+.grade-title{font:16px 'Russo One',sans-serif}.grade-copy{font-size:12px;color:var(--mut);margin-top:4px}.grade-action{font-size:11px;opacity:.75;margin-top:3px}
+#assessment.pop .grade-icon{animation:grade-pop .65s cubic-bezier(.2,1.5,.4,1)}@keyframes grade-pop{0%{transform:scale(.1) rotate(-35deg)}65%{transform:scale(1.22) rotate(8deg)}100%{transform:scale(1)}}
+.s.impact::before{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle,#fff9,transparent 70%);animation:impact .8s ease-out forwards}@keyframes impact{to{opacity:0;transform:scale(1.5)}}
+#log>div{padding:7px 0;border-bottom:1px solid #a995c533} #info{color:var(--mut)}
+@media(max-width:700px){main{padding:12px;gap:12px}.right{max-width:none;width:100%} .grade-marker{border-width:1px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+/* Финишная отделка арены */
+main{gap:18px 24px} h1{position:relative;filter:drop-shadow(0 4px 14px #a63f9a44)}
+.left{min-width:0}.right{border-radius:22px;box-shadow:0 20px 55px #1e103844,inset 0 1px #ffffff77}
+#st{padding:12px 14px;border-radius:12px;background:linear-gradient(115deg,#9e6ae72e,#f5aa5226);border:1px solid #ae8bd544}
+#info{padding:8px 2px} #abs button{flex:1 1 140px;padding:10px;border-radius:12px;background:linear-gradient(145deg,var(--pn),#9b78c831)}
+#abs small{margin-top:4px;line-height:1.35} summary{cursor:pointer;font-weight:600;color:var(--t1);padding:10px 0}details p{line-height:1.55}
+#hud .pl{position:relative;overflow:hidden;text-align:left;padding:10px 12px;background:linear-gradient(135deg,var(--pn),#9d69d332)}
+#hud .pl.act::after{content:'● ХОД';position:absolute;right:10px;top:10px;font-size:10px;letter-spacing:.08em;color:var(--t1);font-weight:bold}
+#board{outline:1px solid #fbe2a6;outline-offset:-5px}.s{box-shadow:inset 0 1px #ffffff40,inset 0 -2px #1e123015}
+.p::after{content:'';position:absolute;inset:7%;border:1px solid #fff5;border-radius:50%;pointer-events:none}.p{font-family:Georgia,serif}
+.card{border-width:2px;border-radius:14px;padding:8px 5px;background:linear-gradient(115deg,transparent 40%,#fff4 50%,transparent 60%) 0 0/300% 100%,linear-gradient(160deg,hsl(var(--h) 65% 48%),hsl(var(--h) 68% 13%))}
+.art{border-radius:45% 45% 18% 18%;background:radial-gradient(circle at 40% 30%,#fff9,transparent 35%),linear-gradient(145deg,#ffffff42,#10092a99)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e39b27;outline-offset:3px}
+.catalog{display:grid;gap:6px}.catalog-item{padding:8px 10px;border-radius:10px;background:#9b78c21b;font-size:12px}.catalog-item b{color:var(--t1)}
+.bonus-tag{display:inline-block;margin-top:7px;padding:3px 8px;border-radius:20px;background:#a479d333;color:var(--ink);font-size:11px;font-weight:600}.legend{display:flex;flex-wrap:wrap;gap:6px}.legend span{border:1px solid currentColor;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:600}
+@media(max-width:430px){#hand{gap:4px}.card{min-height:150px;padding:6px 2px}.card strong{font-size:10px}.card small{font-size:9px}.right{padding:15px}#hud .pl{padding:8px}}
 </style></head><body><main>
 <h1>Хаос-шахматы</h1>
 <div class="left">
@@ -85,29 +119,55 @@ button,select{background:var(--pn);border-color:#8b5cf6;box-shadow:0 3px 0 #8b5c
 <select id="opp" aria-label="Соперник"><option value="1">Против бота</option><option value="0">Вдвоём</option></select><button id="new">Новая игра</button><button id="snd">🔊 Звук</button></div>
 <div class="row"><button id="host">🌐 Создать онлайн-игру</button><input id="code" placeholder="код комнаты" aria-label="Код комнаты"><button id="join">Войти</button></div><div id="net" aria-live="polite"></div>
 <div id="hud"></div>
-<div id="wrap"><div id="board"></div><div id="ban" aria-live="polite"></div></div>
+<div id="wrap"><div id="board"></div><canvas id="effects" aria-hidden="true"></canvas><div id="ban" aria-live="polite"></div></div>
 <h2>Карты заклинаний</h2><div id="hand"></div>
 <div class="row"><button id="redraw">Сменить карты (2⚡)</button></div>
 </div>
 <div class="right">
 <div id="st" aria-live="polite"></div><div id="info"></div>
+<h2>Оценка хаоса</h2><div id="assessment" aria-live="polite"><span class="grade-icon" style="--grade:#8975b6">✦</span><div><div class="grade-title">Ждём первый ход</div><div class="grade-copy">Хаос-аналитик оценит ход, карту или способность прямо во время партии.</div></div></div><small>Шуточная эвристика, не шахматный движок: учитывает материал, жизни, угрозы и энергию. Случайные эффекты оцениваются по результату.</small>
 <h2>Способности фигуры</h2><div class="row" id="abs"></div>
-<h2>Хроника</h2><div id="log"></div>
-<details><summary>Как играть</summary><p>Шаха и мата нет. Побеждает тот, кто отнимет у вражеского короля все 3 жизни. Каждый ход даёт 2⚡ (максимум 10). Карт за ход можно сыграть сколько угодно, а ход фигурой или способность завершают ход. Щит 🛡 поглощает один удар. Каждые 4 хода случается катастрофа. Жёлтая цифра на фигуре показывает жизни.</p><div id="book"></div></details>
+<h2>Хроника</h2><div id="log"></div><details><summary>Все оценки и значки</summary><div id="legend" class="legend"></div></details><details><summary>Каталог карт и катастроф</summary><div id="catalog" class="catalog"></div></details>
+<details><summary>Как играть</summary><p>Шаха и мата нет. Побеждает тот, кто отнимет у вражеского короля все 3 жизни. Каждый ход даёт 2⚡ (максимум 10). Карт за ход можно сыграть сколько угодно, а ход фигурой или способность завершают ход. Щит 🛡 поглощает один удар. Каждые 4 хода случается катастрофа. Жёлтая цифра на фигуре показывает жизни.</p><p><b>Новые фигуры:</b> единорог ходит как конь или до двух клеток по диагонали; страж — до двух по вертикали или горизонтали; ведьма — до двух по диагонали; голем — как король, но начинает с двумя жизнями; феникс — как король или конь. На них также действуют правила выбранного режима.</p><div id="book"></div></details>
 </div></main>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),R=n=>Math.random()*n|0,pick=a=>a[R(a.length)];
-const N={p:['♟︎','Пешка',1],n:['♞︎','Конь',3],b:['♝︎','Слон',3],r:['♜︎','Ладья',5],q:['♛︎','Ферзь',9],k:['♚︎','Король',50],d:['🐉','Дракон',8],g:['👻','Призрак',4],m:['🧙','Маг',5],x:['💣','Бомбер',3]};
+const N={p:['♟︎','Пешка',1],n:['♞︎','Конь',3],b:['♝︎','Слон',3],r:['♜︎','Ладья',5],q:['♛︎','Ферзь',9],k:['♚︎','Король',50],d:['🐉','Дракон',8],g:['👻','Призрак',4],m:['🧙','Маг',5],x:['💣','Бомбер',3],u:['🦄','Единорог',5],v:['🗼','Страж',4],w:['🧹','Ведьма',4],z:['🗿','Голем',5],f:['🔥','Феникс',6]};
 let B,T,turn,en,hands,grave,sel,act,over,count,extra,mode,bot,game=0,prev,busy,msg=[],last=[];
 const sq=i=>'abcdefgh'[i%8]+(8-(i>>3));
-let ac,mute=false;
+let ac,mute=false, grade=null, openingClean=true, gradeFresh=false;
+const GRADES={brilliant:['!!','Блестящий','#20b9ac','Вот это жертва! Хаос снимает шляпу.'],great:['!','Замечательный','#478ed9','Сильное решение в мире без правил.'],best:['★','Лучший','#6ea746','Один из лучших доступных ходов по оценке хаоса.'],excellent:['✦','Превосходный','#91bd5a','Почти идеально. Даже дракон впечатлён.'],good:['✓','Хороший','#a8c776','Надёжно. Подозрительно надёжно.'],book:['▣','Книга','#a97b50','Знакомое начало. Пока ещё почти шахматы.'],inaccuracy:['?!','Неточность','#e6c143','Мелкий промах, но хаос всё простит.'],mistake:['?','Ошибка','#e9953a','Перевес ускользает, как мыло.'],miss:['×','Упущенный выигрыш','#e75550','Был доступен удар, который завершал игру.'],blunder:['??','Зевок','#d94e4e','Ой. Кажется, это был не план.'],jackpot:['✺','Джекпот','#db9c29','Случайность оказалась на твоей стороне.'],oops:['☄','Саморазнос','#d74559','Свой король пал от собственного эффекта. Эпично!'],air:['∅','Магия вхолостую','#9a7fb9','Эффект не изменил позицию или ресурсы.'],mine:['⚑','Сюрприз под ногами','#d47b42','Фигура ступила на мину. Сапёр ошибается один раз.']};
+// Контекстные шуточные значки идут дополнением к основной оценке,
+// не подменяя её и не утверждая, что определённая карта сыграна удачно.
+const BONUS=[
+ ['Зов единорога','♘','Радужный десант'],['Зов стража','▥','Прибыла охрана'],['Зов ведьмы','☾','Метла на парковке'],['Зов голема','▣','Камень в строю'],['Зов феникса','✹','Жар-птица'],
+ ['Купол','◉','Зонтик хаоса'],['Ледяное кольцо','❄','Холодный приём'],['Малый метеор','☄','Космическая доставка'],['Фейерверк','✺','Праздник на доске'],['Зарядка','ϟ','Энергодоброволец'],
+ ['Налог','¤','Налоговая проверка'],['Медпункт','✚','Полевой доктор'],['Стройка','▤','Прораб хаоса'],['Снос','⚒','Демонтажник'],['Обезвредить','✂','Осторожно, проводок'],
+ ['Шахтёр','⚑','Сапёр наоборот'],['Пробуждение','☼','Подъём и сияй'],['Слабость','⊘','Минус броня'],['Пехота','♟','Пешечный десант'],['Второй шанс','⟳','Возвращение легенды']
+];
+// Static estimates are deliberately modest: this game has no checkmate or chess engine.
+function positionValue(c){let v=0;B.forEach((p,i)=>{if(!p)return;const sign=p.c==c?1:-1, worth=p.t=='k'?p.hp*15:N[p.t][2]+(p.hp-1)*N[p.t][2]*.45;v+=sign*(worth+(p.sh?Math.min(2,worth*.3):0)-(p.st?Math.min(1,worth*.15):0));});return v+(en[c]-en[1-c])*.22+extra*.6}
+function moveEstimate(i,j,c){const p=B[i], target=B[j];let v=0;if(target){v+=target.t=='k'?15: N[target.t][2];if(target.sh)v*=.2;else if(target.hp>1)v*=.5}if(T[j]=='*')v-=p.t=='k'?15:N[p.t][2];
+ // Temporarily inspect enemy attacks on the destination without changing the game.
+ if(!target||(!target.sh&&target.hp<=1)){B[i]=null;B[j]=p;const threatened=own(1-c).some(q=>!B[q].st&&moves(q).includes(j));B[i]=p;B[j]=target;if(threatened)v-=(p.t=='k'?8:N[p.t][2])*.6}
+ v+=(3.5-Math.abs(3.5-X(j)))*.08;return v}
+function moveOptions(c){const list=[];own(c).forEach(i=>{if(!B[i].st)moves(i).forEach(j=>list.push({i,j,v:moveEstimate(i,j,c),win:!!(B[j]&&B[j].t=='k'&&B[j].c!=c&&B[j].hp==1&&!B[j].sh)}))});return list}
+function setGrade(type,action,at){const panel=$('assessment');panel.classList.remove('pop');void panel.offsetWidth;panel.classList.add('pop');gradeFresh=true;const bonus=BONUS.findIndex(b=>action==='Карта: '+b[0]);grade={type,action,at,bonus};const g=GRADES[type];log('<span style="color:'+g[2]+'"><b>'+g[0]+' '+g[1]+'</b></span> · '+action)}
+function rateMove(i,j){const c=turn,p=B[i],options=moveOptions(c),chosen=options.find(o=>o.i==i&&o.j==j),best=Math.max(...options.map(o=>o.v)),miss=options.some(o=>o.win)&&!chosen.win, gap=best-chosen.v;let type;
+ const book=openingClean&&mode=='c'&&count<2&&p.t=='p'&&X(i)==X(j)&&Math.abs(Y(i)-Y(j))==2&&[3,4].includes(X(i));
+ if(miss)type='miss';else if(T[j]=='*')type='mine';else if(book)type='book';else if(gap>=8)type='blunder';else if(gap>=4)type='mistake';else if(gap>=1.5)type='inaccuracy';else if(chosen.win||best>=5&&gap<.1)type='great';else if(gap<.1)type='best';else if(gap<.7)type='excellent';else type='good';
+ setGrade(type,N[p.t][1]+' → '+sq(j),j);openingClean=openingClean&&book;
+}
+function rateEffect(before,c,action,at,hadWin,ownBefore,randomEffect){const delta=positionValue(c)-before,ownAfter=own(c).reduce((v,i)=>v+(B[i].t=='k'?B[i].hp*15:N[B[i].t][2]),0);let type=over===1-c?'oops':over===c?'great':hadWin&&over!==c?'miss':randomEffect&&delta>=2?'jackpot':Math.abs(delta)<.01?'air':delta>=5&&ownAfter<ownBefore?'brilliant':delta>=8?'great':delta>=4?'best':delta>=1.5?'excellent':delta>=-.7?'good':delta>=-2?'inaccuracy':delta>=-5?'mistake':'blunder';setGrade(type,action,at);openingClean=false}
+function renderGrade(){const el=$('assessment');if(!grade){el.innerHTML='<span class="grade-icon" style="--grade:#8975b6">✦</span><div><div class="grade-title">Ждём первый ход</div><div class="grade-copy">Хаос-аналитик оценит ход, карту или способность прямо во время партии.</div></div>';return}const g=GRADES[grade.type];if(!g)return;el.style.setProperty('--grade',g[2]);el.innerHTML='<span class="grade-icon">'+g[0]+'</span><div><div class="grade-title">'+g[1]+'</div><div class="grade-copy">'+g[3]+'</div><div class="grade-action">'+grade.action+'</div>'+(grade.bonus>=0&&BONUS[grade.bonus]?'<div class="bonus-tag">'+BONUS[grade.bonus][1]+' '+BONUS[grade.bonus][2]+'</div>':'')+'</div>';if(grade.at!=null&&$('board').children[grade.at]){const marker=document.createElement('span');marker.className='grade-marker';marker.style.setProperty('--grade',g[2]);marker.textContent=g[0];$('board').children[grade.at].append(marker);if(gradeFresh)$('board').children[grade.at].classList.add('impact')}gradeFresh=false}
+
 function tone(f,to,d,type='square',t=0,v=.12){if(mute)return;try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
 const SFX={click:()=>tone(700,500,.05,'sine'),move:()=>tone(320,150,.14,'triangle',0,.25),hurt:()=>tone(260,70,.22,'square',.35),boom:()=>{tone(170,30,.5,'sawtooth',.4,.22);tone(95,25,.6,'square',.4)},magic:()=>[0,1,2].forEach(k=>tone(500+k*220,800+k*220,.18,'sine',k*.08)),ice:()=>[0,1,2,3].forEach(k=>tone(2200-k*300,1800-k*300,.1,'sine',k*.06,.08)),card:()=>tone(180,1300,.35,'sine',0,.2),chaos:()=>[0,1,2,3,4,5].forEach(k=>tone(k%2?130:90,40,.25,'sawtooth',k*.14,.18)),win:()=>[523,659,784,1047].forEach((f,k)=>tone(f,f,.35,'triangle',.5+k*.16,.25))};
 const X=i=>i%8,Y=i=>i>>3,at=(x,y)=>x>=0&&x<8&&y>=0&&y<8?y*8+x:-1,dist=(a,b)=>Math.max(Math.abs(X(a)-X(b)),Math.abs(Y(a)-Y(b)));
 const all=[...Array(64).keys()],free=i=>!B[i]&&T[i]!='#';
 const near=i=>all.filter(j=>j!=i&&dist(i,j)==1),foes=(a,c)=>a.filter(j=>B[j]&&B[j].c!=c);
-const mk=(t,c)=>({id:Math.random(),t,c,hp:t=='k'?3:t=='d'?2:1,sh:0,st:0});
+const mk=(t,c)=>({id:Math.random(),t,c,hp:t=='k'?3:['d','z'].includes(t)?2:1,sh:0,st:0});
 const log=s=>{$('log').insertAdjacentHTML('afterbegin',`<div>${s}</div>`);msg.push(s)};
 const name=p=>(p.c?'Тёмные: ':'Светлые: ')+N[p.t][1];
 
@@ -133,6 +193,7 @@ function moves(i){const p=B[i],c=p.c,x=X(i),y=Y(i),o=[];
  if(p.t=='n')step(H);if(p.t=='b')slide(D);if(p.t=='r')slide(S);if(p.t=='q')slide(A);
  if(p.t=='k'||p.t=='x'||p.t=='m')step(A);
  if(p.t=='d'){slide(A,2,1);step(H)}if(p.t=='g')slide(A,3,1);
+ if(p.t=='u'){slide(D,2);step(H)}if(p.t=='v')slide(S,2);if(p.t=='w')slide(D,2);if(p.t=='z')step(A);if(p.t=='f'){step(A);step(H)}
  return o}
 
 // способность: [название, цена, описание, цели(i,c) или null, эффект(i,цель,c)]
@@ -140,7 +201,7 @@ const ab=(n,e,d,t,f)=>({n,e,d,t,f});
 const stun=j=>B[j]&&(B[j].st=2);
 const empty=()=>all.filter(free);
 const AB={
-p:[ab('Рывок',2,'Прыжок до 3 клеток',i=>empty().filter(j=>dist(i,j)<=3),(i,j)=>move(i,j)),ab('Подрыв',3,'Взрывает себя и соседей',null,i=>{near(i).forEach(hit);B[i].sh=0;hit(i)})],
+p:[ab('Рывок',2,'Прыжок до 3 клеток',i=>empty().filter(j=>dist(i,j)<=3),(i,j)=>move(i,j)),ab('Подрыв',3,'Взрывает себя и соседей',null,i=>{near(i).forEach(hit);if(B[i]){B[i].sh=0;hit(i)}})],
 n:[ab('Топот',3,'Оглушает соседних врагов',null,(i,j,c)=>foes(near(i),c).forEach(stun)),ab('Галоп',4,'Два хода подряд',null,()=>extra++)],
 b:[ab('Лазер',6,'Бьёт первого врага по каждой диагонали',null,(i,j,c)=>[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>{for(let k=1;k<8;k++){const q=at(X(i)+a*k,Y(i)+b*k);if(q<0)break;if(B[q]){if(B[q].c!=c)hit(q);break}}})),ab('Проповедь',6,'Переманивает соседнего врага',(i,c)=>foes(near(i),c).filter(j=>B[j].t!='k'),(i,j,c)=>B[j].c=c)],
 r:[ab('Таран',7,'Бьёт всех врагов в своём ряду',null,(i,j,c)=>foes(all.filter(q=>Y(q)==Y(i)),c).forEach(hit)),ab('Стена',2,'Ставит стену',empty,(i,j)=>T[j]='#')],
@@ -151,6 +212,28 @@ g:[ab('Подмена',3,'Меняется местами с любой фигу
 m:[ab('Мороз',4,'Замораживает зону 3×3',()=>all,(i,j,c)=>foes([j,...near(j)],c).forEach(stun)),ab('Призыв',5,'Создаёт бомбера',i=>near(i).filter(free),(i,j,c)=>place(j,mk('x',c)))],
 x:[ab('Большой бум',4,'Взрыв в радиусе 2',null,i=>{const l=all.filter(j=>j!=i&&dist(i,j)<=2);B[i]=null;l.forEach(hit)})]};
 const own=c=>all.filter(j=>B[j]&&B[j].c==c);
+// Дополнительные способности используют те же цели и цены, что и базовые.
+AB.p.push(ab('Баррикада',2,'Стена рядом с пешкой',i=>near(i).filter(free),(i,j)=>T[j]='#'));
+AB.n.push(ab('Спасательный прыжок',3,'Поменяться с соседним союзником',(i,c)=>own(c).filter(j=>j!=i&&dist(i,j)<=2),(i,j)=>[B[i],B[j]]=[B[j],B[i]]));
+AB.r.push(ab('Разминирование',2,'Убирает все мины',null,()=>T=T.map(t=>t=='*'?'':t)));
+AB.d.push(ab('Чешуя',3,'Дракон получает щит',null,i=>B[i].sh=1));
+AB.m.push(ab('Искра',3,'Удар по соседнему врагу',(i,c)=>foes(near(i),c),(i,j)=>hit(j)));
+// Двадцать новых способностей: десять для ветеранов и по две для новых фигур.
+AB.p.push(ab('Полевой щит',2,'Щит соседнему союзнику',(i,c)=>own(c).filter(j=>j!=i&&dist(i,j)==1),(i,j)=>B[j].sh=1));
+AB.n.push(ab('Конский удар',3,'Удар по соседнему врагу',(i,c)=>foes(near(i),c),(i,j)=>hit(j)));
+AB.b.push(ab('Благословение',3,'Щит соседнему союзнику',(i,c)=>own(c).filter(j=>j!=i&&dist(i,j)==1),(i,j)=>B[j].sh=1));
+AB.r.push(ab('Ремонт',3,'Ладья получает ещё одну жизнь',null,i=>B[i].hp++));
+AB.q.push(ab('Королевская стража',4,'Создаёт пешку рядом',i=>near(i).filter(free),(i,j,c)=>place(j,mk('p',c))));
+AB.k.push(ab('Приказ',3,'Снимает заморозку с союзников рядом',null,(i,j,c)=>near(i).forEach(q=>{if(B[q]&&B[q].c==c)B[q].st=0})));
+AB.d.push(ab('Драконий рывок',4,'Прыжок на пустую клетку до трёх клеток',i=>empty().filter(j=>dist(i,j)<=3),(i,j)=>move(i,j)));
+AB.g.push(ab('Призрачный щит',2,'Призрак получает щит',null,i=>B[i].sh=1));
+AB.m.push(ab('Магический барьер',2,'Стена рядом с магом',i=>near(i).filter(free),(i,j)=>T[j]='#'));
+AB.x.push(ab('Фитиль',2,'Мина рядом с бомбером',i=>near(i).filter(free),(i,j)=>T[j]='*'));
+AB.u=[ab('Радуга',4,'Щиты себе и соседним союзникам',null,(i,j,c)=>[i,...near(i)].forEach(q=>{if(B[q]&&B[q].c==c)B[q].sh=1})),ab('Рог',4,'Удар по врагу на расстоянии до двух клеток',(i,c)=>foes(all,c).filter(j=>dist(i,j)<=2),(i,j)=>hit(j))];
+AB.v=[ab('Часовой',3,'Замораживает соседних врагов',null,(i,j,c)=>foes(near(i),c).forEach(stun)),ab('Форпост',3,'Стена на расстоянии до двух клеток',i=>empty().filter(j=>dist(i,j)<=2),(i,j)=>T[j]='#')];
+AB.w=[ab('Порча',4,'Снимает щит и замораживает врага',(i,c)=>foes(all,c).filter(j=>dist(i,j)<=3),(i,j)=>{B[j].sh=0;stun(j)}),ab('Метла',3,'Прыжок на пустую клетку до четырёх клеток',i=>empty().filter(j=>dist(i,j)<=4),(i,j)=>move(i,j))];
+AB.z=[ab('Каменная кожа',3,'Голем получает щит',null,i=>B[i].sh=1),ab('Камнепад',5,'Удар по соседнему врагу',(i,c)=>foes(near(i),c),(i,j)=>hit(j))];
+AB.f=[ab('Искры феникса',4,'Удар по выбранному соседнему врагу',(i,c)=>foes(near(i),c),(i,j)=>hit(j)),ab('Тёплое крыло',3,'+1 жизнь соседнему союзнику',(i,c)=>own(c).filter(j=>j!=i&&dist(i,j)==1),(i,j)=>B[j].hp++)];
 const SP=[
 ab('Телепорт',3,'Случайная своя фигура прыгает, куда скажешь',empty,(i,j,c)=>{const a=pick(own(c));const p=B[a];B[a]=null;place(j,p)}),
 ab('Щит',2,'Защита своей фигуре',(i,c)=>own(c),(i,j)=>B[j].sh=1),
@@ -173,8 +256,39 @@ ab('Изгнание',3,'Враг улетает на случайную кле�
 ab('Рулетка',1,'Удар по случайной фигуре, даже своей',null,()=>hit(pick(all.filter(j=>B[j])))),
 ab('Бастион',7,'Щиты всей армии',null,(i,j,c)=>own(c).forEach(q=>B[q].sh=1)),
 ab('Батарейка',0,'+2 энергии',null,(i,j,c)=>en[c]=Math.min(10,en[c]+2)),
-ab('Некромантия',5,'Воскрешает павшего где угодно',(i,c)=>grave[c].length?empty():[],(i,j,c)=>place(j,mk(grave[c].pop(),c)))];
+ab('Некромантия',5,'Воскрешает павшего где угодно',(i,c)=>grave[c].length?empty():[],(i,j,c)=>place(j,mk(grave[c].pop(),c))),
+ab('Искра жизни',3,'+1 жизнь выбранной своей фигуре',(i,c)=>own(c),(i,j)=>B[j].hp++),
+ab('Разряд',4,'Снимает щиты со всех врагов',null,(i,j,c)=>own(1-c).forEach(q=>B[q].sh=0)),
+ab('Оттепель',2,'Размораживает свою армию',null,(i,j,c)=>own(c).forEach(q=>B[q].st=0)),
+ab('Сапёр',2,'Убирает все мины',null,()=>T=T.map(t=>t=='*'?'':t)),
+ab('Засада',4,'Ставит мины на пустых соседних клетках',()=>all,(i,j)=>near(j).filter(free).forEach(q=>T[q]='*')),
+ab('Портал',4,'Перемещает выбранного союзника на случайную пустую клетку',(i,c)=>empty().length?own(c):[],(i,j)=>{const q=pick(empty()),p=B[j];B[j]=null;place(q,p)}),
+ab('Лотерея',3,'Случайная фигура получает щит или удар',null,()=>{const j=pick(all.filter(q=>B[q]));if(j!=null){if(Math.random()<.5)B[j].sh=1;else hit(j)}}),
+ab('Подкрепление',5,'Призывает коня на пустую клетку',empty,(i,j,c)=>place(j,mk('n',c)))];
 
+// 20 карт дополнения «Большой хаос».
+SP.push(
+ ab('Зов единорога',6,'Призывает единорога',empty,(i,j,c)=>place(j,mk('u',c))),
+ ab('Зов стража',5,'Призывает стража',empty,(i,j,c)=>place(j,mk('v',c))),
+ ab('Зов ведьмы',5,'Призывает ведьму',empty,(i,j,c)=>place(j,mk('w',c))),
+ ab('Зов голема',6,'Призывает голема с двумя жизнями',empty,(i,j,c)=>place(j,mk('z',c))),
+ ab('Зов феникса',7,'Призывает феникса',empty,(i,j,c)=>place(j,mk('f',c))),
+ ab('Купол',4,'Щиты своим фигурам в зоне 3×3',()=>all,(i,j,c)=>[j,...near(j)].forEach(q=>{if(B[q]&&B[q].c==c)B[q].sh=1})),
+ ab('Ледяное кольцо',5,'Замораживает врагов вокруг выбранной клетки',()=>all,(i,j,c)=>foes(near(j),c).forEach(stun)),
+ ab('Малый метеор',4,'Удар по врагу в центре доски',(i,c)=>foes(all,c).filter(j=>X(j)>=2&&X(j)<=5&&Y(j)>=2&&Y(j)<=5),(i,j)=>hit(j)),
+ ab('Фейерверк',4,'Удар по всем фигурам вокруг клетки',()=>all,(i,j)=>near(j).forEach(hit)),
+ ab('Зарядка',2,'+4 энергии после оплаты карты',null,(i,j,c)=>en[c]=Math.min(10,en[c]+4)),
+ ab('Налог',2,'Отнимает до 4 энергии у врага',null,(i,j,c)=>en[1-c]=Math.max(0,en[1-c]-4)),
+ ab('Медпункт',5,'+1 жизнь всем соседям выбранной своей фигуры',(i,c)=>own(c),(i,j,c)=>near(j).forEach(q=>{if(B[q]&&B[q].c==c)B[q].hp++})),
+ ab('Стройка',3,'Стены на пустых клетках по бокам цели',()=>all,(i,j)=>[at(X(j)-1,Y(j)),at(X(j)+1,Y(j))].forEach(q=>{if(q>=0&&free(q))T[q]='#'})),
+ ab('Снос',2,'Убирает выбранную стену',()=>all.filter(j=>T[j]=='#'),(i,j)=>T[j]=''),
+ ab('Обезвредить',1,'Убирает выбранную мину',()=>all.filter(j=>T[j]=='*'),(i,j)=>T[j]=''),
+ ab('Шахтёр',3,'Ставит мину на пустую клетку',empty,(i,j)=>T[j]='*'),
+ ab('Пробуждение',3,'Снимает заморозку и даёт щит союзнику',(i,c)=>own(c),(i,j)=>{B[j].st=0;B[j].sh=1}),
+ ab('Слабость',3,'Снимает щит с врага и замораживает его',(i,c)=>foes(all,c),(i,j)=>{B[j].sh=0;stun(j)}),
+ ab('Пехота',4,'Создаёт пешку на пустой клетке',empty,(i,j,c)=>place(j,mk('p',c))),
+ ab('Второй шанс',5,'Возвращает последнюю павшую фигуру рядом с королём',(i,c)=>{const k=own(c).find(q=>B[q].t=='k');return grave[c].length&&k!=null?near(k).filter(free):[]},(i,j,c)=>place(j,mk(grave[c].pop(),c)))
+);
 const shuffle=()=>{const p=all.map(i=>B[i]).filter(Boolean),s=all.filter(i=>T[i]!='#').sort(()=>Math.random()-.5);B=Array(64).fill(null);p.forEach((v,k)=>B[s[k]]=v)};
 const some=(n,f)=>{for(let k=0;k<n;k++)f(R(64))};
 const EV=[
@@ -199,18 +313,47 @@ const EV=[
 ['Магическое затмение',()=>en=[0,0]],
 ['Новая раздача карт',()=>hands=[deal(),deal()]],
 ['Овечье проклятие',()=>some(12,j=>B[j]&&B[j].t!='k'&&(B[j].t='p'))],
-['Праздник: всем +1 жизнь',()=>B.forEach(p=>p&&p.hp++)]];
+['Праздник: всем +1 жизнь',()=>B.forEach(p=>p&&p.hp++)],
+['Оттепель: лёд растаял',()=>B.forEach(p=>p&&(p.st=0))],
+['Разряд: щиты исчезли',()=>B.forEach(p=>p&&(p.sh=0))],
+['Всеобщий ремонт: мины исчезли',()=>T=T.map(t=>t=='*'?'':t)],
+['Парад коней: по одному каждой стороне',()=>[0,1].forEach(c=>{const j=pick(empty());if(j!=null)place(j,mk('n',c))})],
+['Золотой дождь: обе стороны получают энергию',()=>en=en.map(v=>Math.min(10,v+3))],
+['Пешечный бунт: пешки получают щиты',()=>B.forEach(p=>p&&p.t=='p'&&(p.sh=1))]];
 
+// Ещё двадцать катастроф; они используют только существующее состояние партии.
+EV.push(
+ ['Северное сияние: все короли получают щиты',()=>B.forEach(p=>{if(p&&p.t=='k')p.sh=1})],
+ ['Скользко: все кони заморожены',()=>B.forEach(p=>{if(p&&p.t=='n')p.st=2})],
+ ['Каменный век: голем каждой стороне',()=>[0,1].forEach(c=>{const j=pick(empty());if(j!=null)place(j,mk('z',c))})],
+ ['Радуга: единорог каждой стороне',()=>[0,1].forEach(c=>{const j=pick(empty());if(j!=null)place(j,mk('u',c))})],
+ ['Шабаш: ведьма каждой стороне',()=>[0,1].forEach(c=>{const j=pick(empty());if(j!=null)place(j,mk('w',c))})],
+ ['Пепел: феникс каждой стороне',()=>[0,1].forEach(c=>{const j=pick(empty());if(j!=null)place(j,mk('f',c))})],
+ ['Смена караула: страж каждой стороне',()=>[0,1].forEach(c=>{const j=pick(empty());if(j!=null)place(j,mk('v',c))})],
+ ['Субботник: стены исчезли',()=>T=T.map(t=>t=='#'?'':t)],
+ ['Магнитная буря: энергия пополам',()=>en=en.map(v=>Math.floor(v/2))],
+ ['Энергетический дождь: всем +2 энергии',()=>en=en.map(v=>Math.min(10,v+2))],
+ ['Пехотный парад: пешка каждой стороне',()=>[0,1].forEach(c=>{const j=pick(empty());if(j!=null)place(j,mk('p',c))})],
+ ['Кузница: ладьи получают щиты',()=>B.forEach(p=>{if(p&&p.t=='r')p.sh=1})],
+ ['Медосмотр: кони получают жизнь',()=>B.forEach(p=>{if(p&&p.t=='n')p.hp++})],
+ ['Тихий час: маги заморожены',()=>B.forEach(p=>{if(p&&p.t=='m')p.st=2})],
+ ['Королевский банкет: короли получают жизнь',()=>B.forEach(p=>{if(p&&p.t=='k')p.hp++})],
+ ['Град: щиты пешек исчезли',()=>B.forEach(p=>{if(p&&p.t=='p')p.sh=0})],
+ ['Ремонт крепости: две случайные стены',()=>some(2,j=>{if(free(j))T[j]='#'})],
+ ['Забытые ловушки: три случайные мины',()=>some(3,j=>{if(free(j))T[j]='*'})],
+ ['Распутица: все призраки заморожены',()=>B.forEach(p=>{if(p&&p.t=='g')p.st=2})],
+ ['Общий подъём: заморозка снята',()=>B.forEach(p=>{if(p)p.st=0})]
+);
 function deal(){return[0,1,2,3].map(()=>R(SP.length))}
 function start(){game++;gid=Math.random();fxq=[];mode=$('mode').value;bot=net?0:+$('opp').value;B=Array(64).fill(null);T=Array(64).fill('');turn=0;en=[3,3];hands=[deal(),deal()];grave=[[],[]];sel=act=over=null;count=extra=0;
  const back='rnbqkbnr';
  for(let x=0;x<8;x++)[0,1].forEach(c=>{let t=back[x],u='p';
-  if(mode=='r'){if(t!='k')t=pick([...'nbrqdgmx']);u=pick([...'pppxng'])}
+  if(mode=='r'){if(t!='k')t=pick([...'nbrqdgmxuvwzf']);u=pick([...'pppxng'])}
   if(mode=='h'&&c==0&&t!='k')t='p';
   if(mode=='h'&&c==1){u=null;t={r:'d',n:'m',b:'g'}[t]||t}
   B[at(x,c?0:7)]=mk(t,c);if(u)B[at(x,c?1:6)]=mk(u,c);
   if(mode=='h'&&c==0)B[at(x,5)]=mk('p',0)});
- $('log').innerHTML='';prev=null;busy=false;msg=[];last=[];log('Бой начался!');draw()}
+ $('log').innerHTML='';prev=null;busy=false;msg=[];last=[];grade=null;openingClean=true;log('Бой начался!');draw()}
 
 function end(){
  let ev=false;
@@ -222,18 +365,18 @@ function end(){
  sel=act=null;busy=true;draw();const g=game;
  const next=()=>{if(g!=game)return;busy=false;draw();if(bot&&turn&&over==null)ai()};
  setTimeout(()=>{if(g!=game)return;
-  if(ev&&over==null){const n=R(EV.length),e=EV[n];fxq.push(['e',n]);log('🌪 Катастрофа!<br><b>'+e[0]+'</b>');last=[];e[1]();draw();setTimeout(next,1800)}else next()},1100)}
+  if(ev&&over==null){openingClean=false;const n=R(EV.length),e=EV[n];fxq.push(['e',n]);log('🌪 Катастрофа!<br><b>'+e[0]+'</b>');last=[];e[1]();draw();setTimeout(next,1800)}else next()},1100)}
 
-function use(a,i,j){last=[i,j];en[turn]-=a.e;const k=SP.indexOf(a);fxq.push(k<0?['a',a.n,j??i]:['s',k,j]);log((turn?'Тёмные':'Светлые')+': '+a.n);a.f(i,j,turn)}
+function use(a,i,j){const c=turn,before=positionValue(c),hadWin=moveOptions(c).some(o=>o.win),ownBefore=own(c).reduce((v,q)=>v+(B[q].t=='k'?B[q].hp*15:N[B[q].t][2]),0);last=[i,j];en[turn]-=a.e;const k=SP.indexOf(a);fxq.push(k<0?['a',a.n,j??i]:['s',k,j]);log((turn?'Тёмные':'Светлые')+': '+a.n);a.f(i,j,turn);rateEffect(before,c,(SP.includes(a)?'Карта: ':'Способность: ')+a.n,j??i,k<0&&hadWin,ownBefore,['Рулетка','Наёмник','Эволюция','Телепорт','Размен','Изгнание','Лотерея'].includes(a.n))}
 function cast(k,j){use(SP[hands[turn][k]],null,j);hands[turn].splice(k,1);act=sel=null;draw()}
 
 function click(i){if(busy||over!=null||locked())return;
  if(act&&act.list.includes(i)){if(act.k!=null)return cast(act.k,i);use(act.a,sel,i);return end()}
- if(sel!=null&&!act&&!B[sel].st&&moves(sel).includes(i)){last=[sel,i];log(name(B[sel])+' → '+sq(i));move(sel,i);return end()}
+ if(sel!=null&&!act&&!B[sel].st&&moves(sel).includes(i)){rateMove(sel,i);last=[sel,i];log(name(B[sel])+' → '+sq(i));move(sel,i);return end()}
  act=null;sel=B[i]&&B[i].c==turn?i:null;if(sel!=null)SFX.click();draw()}
 
 function btn(box,a,fn,on){const b=document.createElement('button');b.innerHTML=`${a.n} ${a.e}⚡<small>${a.d}</small>`;b.disabled=busy||en[turn]<a.e||over!=null||!!locked();if(on)b.className='on';b.onclick=fn;box.append(b);return b}
-const ART=[['🌀',265],['🛡️',210],['⚡',45],['❄️',195],['🧨',10],['👑',35],['🐉',130],['🗡️',220],['☠️',90],['💰',28],['⏩',320],['💖',345],['🌋',15],['🔄',180],['🏰',240],['🐑',100],['🧬',150],['🌪️',200],['🎲',0],['🏯',50],['🔋',80],['⚰️',280]];
+const ART=[['🌀',265],['🛡️',210],['⚡',45],['❄️',195],['🧨',10],['👑',35],['🐉',130],['🗡️',220],['☠️',90],['💰',28],['⏩',320],['💖',345],['🌋',15],['🔄',180],['🏰',240],['🐑',100],['🧬',150],['🌪️',200],['🎲',0],['🏯',50],['🔋',80],['⚰️',280],['💠',170],['⚡',54],['☀️',35],['🧹',110],['🧨',15],['🌀',275],['🎰',310],['♞',220],...['🦄','🗼','🧹','🗿','🔥','🛡','❄','☄','✹','⚡','💰','✚','🧱','🔨','✂','⚑','✦','☾','♟','♜'].map((icon,i)=>[icon,(i*37+180)%360])];
 const face=a=>`<b class="gem">${a.e}</b><span class="art">${ART[SP.indexOf(a)][0]}</span><strong>${a.n}</strong><small>${a.d}</small>`;
 function flash(a){SFX.card();const d=document.createElement('div');d.className='card played';d.style.setProperty('--h',ART[SP.indexOf(a)][1]);d.innerHTML=face(a);$('wrap').append(d);setTimeout(()=>d.remove(),1400)}
 function choose(a,i,k){const list=a.t(i,turn);if(!list.length){log('Нет подходящих целей');draw();return}act={a,k,list};draw()}
@@ -253,7 +396,7 @@ function draw(){
  $('redraw').disabled=busy||en[turn]<2||over!=null||!!locked();
  $('wrap').classList.toggle('won',over!=null);
  $('hud').innerHTML=[0,1].map(c=>{const k=B.find(p=>p&&p.t=='k'&&p.c==c);return`<div class="pl${turn==c&&over==null?' act':''}"><strong>${c?'Тёмные':'Светлые'}</strong><span class="hp">${k?'❤'.repeat(k.hp):'💀'}</span><span class="en" role="img" aria-label="Энергия ${en[c]}">${[...Array(10)].map((_,n)=>n<en[c]?'<b class="on"></b>':'<b></b>').join('')}</span></div>`}).join('');
- fx();
+ renderGrade();fx();
  const m=msg,f=fxq;fxq=[];f.forEach(play);sync(m,f);
  if(msg.length){if(over!=null)SFX.win();const n=$('ban');n.innerHTML=msg.join('<br>')+(over!=null?'<br><b>'+$('st').textContent+'</b>':'');msg=[];n.classList.remove('show');n.offsetWidth;n.classList.add('show')}}
 
@@ -262,14 +405,14 @@ function fx(){const c=$('board').children,w=c[0].offsetWidth,now=new Map(),z=new
  last.forEach(i=>i!=null&&c[i].classList.add('last'));
  B.forEach((p,i)=>{if(!p)return;const o=prev&&prev.m.get(p.id),el=c[i].querySelector('.p');now.set(p.id,{...p,i});
   if(!prev)return;
-  if(!o){z.add('magic');el.animate([{transform:'scale(0) rotate(-180deg)'},{transform:'scale(1.3)'},{transform:'none'}],700);add(i,'ring');return}
-  if(o.i!=i){z.add('move');el.style.zIndex=5;el.animate([{transform:`translate(${(X(o.i)-X(i))*w}px,${(Y(o.i)-Y(i))*w}px)`},{transform:'scale(1.25)',offset:.85},{transform:'none'}],{duration:650,easing:'ease-in-out'})}
-  if(p.hp<o.hp){z.add('hurt');add(i,'float','−'+(o.hp-p.hp)+'❤');el.animate({translate:['0','-6px','6px','-4px','0']},{duration:400,delay:350})}
+  if(!o){visual('summon',i);z.add('magic');el.animate([{transform:'scale(0) rotate(-180deg)'},{transform:'scale(1.3)'},{transform:'none'}],700);add(i,'ring');return}
+  if(o.i!=i){visual('trail',i,o.i);z.add('move');el.style.zIndex=5;el.animate([{transform:`translate(${(X(o.i)-X(i))*w}px,${(Y(o.i)-Y(i))*w}px)`},{transform:'scale(1.25)',offset:.85},{transform:'none'}],{duration:650,easing:'ease-in-out'})}
+  if(p.hp<o.hp){visual('impact',i);z.add('hurt');add(i,'float','−'+(o.hp-p.hp)+'❤');el.animate({translate:['0','-6px','6px','-4px','0']},{duration:400,delay:350})}
   if(p.hp>o.hp)add(i,'float','+❤');
   if(p.sh!=o.sh)z.add(p.sh?'magic':'hurt'),add(i,'float',p.sh?'+🛡':'🛡✖');
-  if(p.st>o.st)z.add('ice'),add(i,'float','❄');
+  if(p.st>o.st)visual('ice',i),z.add('ice'),add(i,'float','❄');
   if(p.c!=o.c||p.t!=o.t){z.add('magic');el.animate({rotate:['y 0deg','y 720deg']},800);add(i,'ring')}});
- if(prev){prev.m.forEach((o,p)=>{if(!now.has(p))z.add('boom'),[...Array(8)].forEach((_,k)=>add(o.i,'spark').style.setProperty('--a',k*45+'deg')),add(o.i,'boom','💥')});T.forEach((t,i)=>t!=prev.T[i]&&add(i,'ring'))}
+ if(prev){prev.m.forEach((o,p)=>{if(!now.has(p))visual('impact',o.i),z.add('boom')});T.forEach((t,i)=>t!=prev.T[i]&&add(i,'ring'))}
  prev={m:now,T:T.slice()};z.forEach(k=>SFX[k]())}
 
 const val=j=>B[j]?(B[j].c==turn?-1:1)*N[B[j].t][2]:0;
@@ -281,29 +424,59 @@ function ai(cast_done){
  if(Math.random()<.3){const o=[];mine.forEach(i=>AB[B[i].t].forEach(a=>{if(a.e<=en[1]&&!['Подрыв','Большой бум','Стена','Подмена'].includes(a.n)&&(!a.t||a.t(i,1).length))o.push([a,i])}));
   if(o.length){const[a,i]=pick(o);use(a,i,a.t?best(a.t(i,1)):null);return end()}}
  let m,s=-1e9;mine.forEach(i=>moves(i).forEach(j=>{const v=val(j)*10+(Y(j)-Y(i))+Math.random()*5;if(v>s){s=v;m=[i,j]}}));
- if(m){last=m;log(name(B[m[0]])+' → '+sq(m[1]));move(...m)}end()}
+ if(m){rateMove(...m);last=m;log(name(B[m[0]])+' → '+sq(m[1]));move(...m)}end()}
 
 $('redraw').onclick=()=>{en[turn]-=2;hands[turn]=deal();act=null;draw()};
 $('snd').onclick=()=>{mute=!mute;$('snd').textContent=mute?'🔇 Без звука':'🔊 Звук';SFX.click()};
 $('new').onclick=$('mode').onchange=$('opp').onchange=start;
+$('legend').innerHTML=Object.values(GRADES).map(g=>`<span style="color:${g[2]}">${g[0]} ${g[1]}</span>`).join('')+'<small style="width:100%">Контекстные шуточные значки за конкретные карты, дополнение к основной оценке:</small>'+BONUS.map(b=>`<span style="color:#a77bce">${b[1]} ${b[2]}</span>`).join('');
+$('catalog').innerHTML='<b>Карты · '+SP.length+'</b>'+SP.map(a=>`<div class="catalog-item"><b>${a.n} · ${a.e}⚡</b><br>${a.d}</div>`).join('')+'<b>Катастрофы · '+EV.length+'</b>'+EV.map(e=>`<div class="catalog-item">${e[0]}</div>`).join('');
 $('book').innerHTML=Object.keys(AB).map(t=>`<p><b>${N[t][0]} ${N[t][1]}</b>: ${AB[t].map(a=>a.n+' ('+a.d.toLowerCase()+')').join('; ')}</p>`).join('');
-const FX={s:'🌀s300 🛡️u520 ⚡b900 ❄️r1400 🧨b220 👑u660 🐉w180 🗡️w700 ☠️r150 💰s880 ⏩w520 💖u440 🌋b130 🔄s420 🧱r120 🐑s600 🧬u350 🌪️w260 🎲s760 🏰u200 🔋u980 ⚰️u110'.split(' '),
-e:'☄️r500 🌍b80 🧱u140 💨w340 ⚡u820 🧟u90 🚩w400 🎭s230 🧨r300 🛡️r700 ❄️r1800 💣r210 🕳️s70 🪞w900 🐉b170 👑s500 🌪️w150 ✨r1100 🌑s100 🃏r640 🐑r580 🎉b750'.split(' ')};
-const AF=Object.fromEntries('Рывок:💨w480,Подрыв:💥b200,Топот:🐾b110,Галоп:🐎w620,Лазер:🔴w1200,Проповедь:🕊️u560,Таран:🐂w130,Стена:🧱b160,Метеор:☄️b260,Клон:👥s670,Щит армии:🛡️b600,Воскрешение:😇u330,Пламя:🔥b320,Подмена:👻s250,Мороз:❄️b1500,Призыв:🔮s460,Большой бум:💥b90'.split(',').map(x=>x.split(':')));
+const FX={s:'🌀s300 🛡️u520 ⚡b900 ❄️r1400 🧨b220 👑u660 🐉w180 🗡️w700 ☠️r150 💰s880 ⏩w520 💖u440 🌋b130 🔄s420 🧱r120 🐑s600 🧬u350 🌪️w260 🎲s760 🏰u200 🔋u980 ⚰️u110 💠u650 ⚡b700 ☀️u800 🧹w420 🧨b260 🌀s460 🎰s600 ♞u540'.split(' '),
+e:'☄️r500 🌍b80 🧱u140 💨w340 ⚡u820 🧟u90 🚩w400 🎭s230 🧨r300 🛡️r700 ❄️r1800 💣r210 🕳️s70 🪞w900 🐉b170 👑s500 🌪️w150 ✨r1100 🌑s100 🃏r640 🐑r580 🎉b750 ☀️u750 ⚡b600 🧹w400 ♞u500 💰u800 🛡️u600'.split(' ')};
+const AF=Object.fromEntries('Рывок:💨w480,Подрыв:💥b200,Топот:🐾b110,Галоп:🐎w620,Лазер:🔴w1200,Проповедь:🕊️u560,Таран:🐂w130,Стена:🧱b160,Метеор:☄️b260,Клон:👥s670,Щит армии:🛡️b600,Воскрешение:😇u330,Пламя:🔥b320,Подмена:👻s250,Мороз:❄️b1500,Призыв:🔮s460,Большой бум:💥b90,Баррикада:🧱u200,Спасательный прыжок:🌀s460,Разминирование:✨w400,Чешуя:🛡️u500,Искра:⚡b800'.split(',').map(x=>x.split(':')));
+FX.s.push(...Array.from({length:20},(_,i)=>['✦u600','✦s460','✦b330','✦r800','✦w500'][i%5]));
+FX.e.push(...Array.from({length:20},(_,i)=>['✦u600','✦s460','✦b330','✦r800','✦w500'][i%5]));
+Object.values(AB).flat().forEach(a=>{if(!AF[a.n])AF[a.n]='✦s560'});
 function sound(m,f){for(let k=0;k<5;k++){if(m=='r')tone(f*(2-k/5),f/2,.14,'triangle',k*.09);if(m=='u')tone(f*(1+k/4),f*(1.5+k/4),.18,'sine',k*.08);if(m=='s')tone(k%2?f*1.5:f,k%2?f:f*1.5,.12,'sine',k*.07)}
  if(m=='b'){tone(f,30,.5,'sawtooth',0,.2);tone(f/2,25,.6,'square',.08)}if(m=='w'){tone(f/3,f*3,.35,'sine',0,.2);tone(f*2,f/3,.3,'triangle',.25)}}
-function burst(ic,m,j){const w=$('wrap'),W=w.offsetWidth,cx=j!=null?(X(j)+.5)*W/8:W/2,cy=j!=null?(Y(j)+.5)*W/8:W/2;
- for(let n=0;n<18;n++){const e=document.createElement('span'),a=n*.7,x=Math.random()*W,y=Math.random()*W,d=W*(.2+Math.random()*.25);e.className='pt';e.textContent=ic;w.append(e);
-  const q=m=='r'?[[x,-30],[x+30,W]]:m=='w'?[[-40,y],[W+40,y-30]]:m=='u'?[[cx+(x-W/2)/4,cy+20],[cx+(x-W/2)/3,cy-d*1.5]]:m=='b'?[[cx,cy],[cx+Math.cos(a)*d,cy+Math.sin(a)*d]]:[[cx+Math.cos(a)*d,cy+Math.sin(a)*d],[cx+Math.cos(a+2)*d/2,cy+Math.sin(a+2)*d/2],[cx,cy]];
-  e.animate(q.map(([u,v],k)=>({transform:`translate(${u}px,${v}px) rotate(${k*180}deg) scale(${1+k*.2})`,opacity:k&&k==q.length-1?0:1})),{duration:1100,delay:n*25,fill:'both',easing:'ease-out'}).onfinish=()=>e.remove()}}
+// Canvas effects use board coordinates, so resizing and mobile layouts stay aligned.
+const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const particles=[];let particleFrame=0;
+function point(i){const board=$('board'),wrap=$('wrap'),r=board.getBoundingClientRect(),w=wrap.getBoundingClientRect(),border=board.clientLeft,cell=(board.clientWidth)/8;return i==null?{x:r.left-w.left+r.width/2,y:r.top-w.top+r.height/2}:{x:r.left-w.left+border+(X(i)+.5)*cell,y:r.top-w.top+border+(Y(i)+.5)*cell}}
+function visual(kind,index,from){
+ if(motion.matches)return;
+ const p=point(index), origin=from==null?p:point(from), palettes={impact:['#fff3bc','#ffb13b','#ff5365'],ice:['#ffffff','#a8f4ff','#35baff'],summon:['#ffffff','#a06fff','#45eaff'],trail:['#ffffff','#e0c1ff','#ab7dff'],fire:['#fff0a3','#ff8a3c','#f43f5e'],magic:['#ffffff','#ad8aff','#46e8ff'],heal:['#ffffff','#a7ffd1','#39e7be'],storm:['#ffffff','#87c9ff','#aa78ff']},colors=palettes[kind]||palettes.magic;
+ const count=kind=='trail'?15:kind=='impact'||kind=='fire'?32:24;
+ for(let n=0;n<count;n++){const angle=Math.random()*Math.PI*2,speed=(kind=='trail'?.25:1.1)+Math.random()*(kind=='impact'||kind=='fire'?4:2.3),t=kind=='trail'?Math.random():1;
+  particles.push({x:origin.x+(p.x-origin.x)*t,y:origin.y+(p.y-origin.y)*t,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-(kind=='heal'?1:0),life:0,max:30+Math.random()*32,size:1.5+Math.random()*3.5,color:colors[n%colors.length],shape:n%4==0?'shard':'dot'});
+ }
+ if(kind!='trail')particles.push({x:p.x,y:p.y,life:0,max:34,size:kind=='impact'||kind=='fire'?90:65,color:colors[1],shape:'ring'});
+ if(particles.length>600)particles.splice(0,particles.length-600);
+ if(!particleFrame)particleFrame=requestAnimationFrame(paintParticles);
+}
+function paintParticles(){const canvas=$('effects'),wrap=$('wrap'),width=wrap.clientWidth,height=wrap.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr)}
+ const ctx=canvas.getContext('2d');if(!ctx){particles.length=0;particleFrame=0;return}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);ctx.globalCompositeOperation='lighter';
+ for(let i=particles.length-1;i>=0;i--){const p=particles[i],t=p.life/p.max;if(t>=1){particles.splice(i,1);continue}ctx.globalAlpha=(1-t)*(p.shape=='ring'?.65:.9);ctx.strokeStyle=ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=p.shape=='ring'?12:10;ctx.beginPath();
+  if(p.shape=='ring'){ctx.lineWidth=3*(1-t)+.5;ctx.arc(p.x,p.y,4+p.size*t,0,Math.PI*2);ctx.stroke()}
+  else if(p.shape=='shard'){ctx.moveTo(p.x,p.y-p.size*2);ctx.lineTo(p.x+p.size*.45,p.y);ctx.lineTo(p.x,p.y+p.size*2);ctx.lineTo(p.x-p.size*.45,p.y);ctx.closePath();ctx.fill()}
+  else{ctx.arc(p.x,p.y,p.size*(1-t*.6),0,Math.PI*2);ctx.fill()}
+  p.x+=p.vx||0;p.y+=p.vy||0;if(p.vx!=null){p.vx*=.97;p.vy*=.97}p.life++;
+ }
+ ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.globalCompositeOperation='source-over';particleFrame=particles.length?requestAnimationFrame(paintParticles):0;
+}
 function play([t,k,j]){const v=t=='a'?AF[k]:FX[t]&&FX[t][k];if(!v)return;const[,ic,m,f]=v.match(/^(\D+?)([rubsw])(\d+)$/);
- if(t=='s')flash(SP[k]);sound(m,+f);burst(ic,m,j);if(t=='e'||m=='b')$('wrap').animate({translate:['0','-9px','9px','-5px','5px','0']},600)}
+ if(t=='s')flash(SP[k]);sound(m,+f);
+ const kind=(t=='s'&&[3].includes(k))||(t=='a'&&k=='Мороз')||(t=='e'&&k==10)?'ice':m=='b'?'fire':m=='u'?'heal':m=='r'?'storm':'magic';
+ visual(kind,j);if(t=='e'){[9,14,27,36,49,54].forEach((square,n)=>setTimeout(()=>visual(kind,square),n*70))}
+ if(!motion.matches&&(t=='e'||m=='b'))$('wrap').animate({translate:['0','-5px','5px','-3px','3px','0']},{duration:500,easing:'ease-out'})}
 let net=null,me=0,peer,gid,key,fxq=[];
 function locked(){return bot&&turn||net&&turn!=me}
-const say=t=>$('net').textContent=t,keyOf=()=>JSON.stringify([B,T,turn,en,hands,grave,count,over,busy,gid]);
-function sync(msg,fxq){const k=keyOf();if(net&&k!=key)net.send({B,T,turn,en,hands,grave,count,over,busy,gid,extra,last,mode,msg,fxq});key=k}
+const say=t=>$('net').textContent=t,keyOf=()=>JSON.stringify([B,T,turn,en,hands,grave,count,over,busy,gid,grade,openingClean]);
+function sync(msg,fxq){const k=keyOf();if(net&&k!=key)net.send({B,T,turn,en,hands,grave,count,over,busy,gid,extra,last,mode,msg,fxq,grade,openingClean});key=k}
 function recv(d){if(d.gid!=gid){game++;prev=null;$('log').innerHTML=''}
- ({B,T,turn,en,hands,grave,count,over,busy,gid,extra,last,mode}=d);$('mode').value=mode;sel=act=null;key=keyOf();msg=[];d.msg.forEach(t=>log(String(t).replace(/<(?!\/?(b|br)>)/g,'&lt;')));fxq=d.fxq;draw()}
+ ({B,T,turn,en,hands,grave,count,over,busy,gid,extra,last,mode}=d);grade=d.grade||null;openingClean=!!d.openingClean;$('mode').value=mode;sel=act=null;key=keyOf();msg=[];d.msg.forEach(t=>log(String(t).replace(/<(?!\/?(b|br)>)/g,'&lt;')));fxq=d.fxq;draw()}
 const URLS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],uid=Math.random().toString(36).slice(2);
 let wait,ping;
 function link(code,host){
